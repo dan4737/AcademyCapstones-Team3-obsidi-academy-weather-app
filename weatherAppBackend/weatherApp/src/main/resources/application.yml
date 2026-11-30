@@ -1,12 +1,15 @@
-# Logger
-logging.level:
-  web: DEBUG
-  "[com.bptn.weatherApp]": DEBUG
-  "[org.hibernate.type]": INFO
+logging:
+  level:
+    web: DEBUG
+    com.bptn.weatherApp: DEBUG
+    org.hibernate.type: INFO
 
-# Actuator Enabled
-management.endpoints:
-  web.exposure.include: "*"
+# Actuator configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
 
 # Active Profile
 spring:
