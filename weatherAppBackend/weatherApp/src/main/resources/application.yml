@@ -1,7 +1,7 @@
 # Logger
 logging.level:
   web: DEBUG
-  "[com.bptn.weatherapp]": DEBUG
+  "[com.bptn.weatherApp]": DEBUG
   "[org.hibernate.type]": INFO
 
 # Actuator Enabled
@@ -10,14 +10,17 @@ management.endpoints:
 
 # Active Profile
 spring:
-  # Load DB_URL / DB_USERNAME / DB_PASSWORD from .env in the working directory
+  # Load DB_URL / DB_USERNAME / DB_PASSWORD from .env. Both locations are checked so it
+  # works whether the app is started from weatherAppBackend/weatherApp or the repo root.
   config:
-    import: "optional:file:.env[.properties]"
+    import:
+      - "optional:file:.env[.properties]"
+      - "optional:file:weatherAppBackend/weatherApp/.env[.properties]"
 
-  profiles:
-    active: prod
+  # No spring.profiles.active here: with none set, Spring uses the "default" profile.
+  # Override with SPRING_PROFILES_ACTIVE=prod (or test) when needed.
 
-    # DevTools Enabled
+  # DevTools Enabled
   devtools:
     add-properties: true
 
@@ -73,7 +76,8 @@ spring:
 
   # Database Settings
   datasource:
-    url: jdbc:postgresql://db.rikkzrbwjovecfnmorzr.supabase.co:5432/postgres
+    # DB_URL from .env wins (e.g. the Supabase session pooler URL on IPv4-only networks)
+    url: ${DB_URL}
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
     hikari:
