@@ -23,6 +23,7 @@ import org.springframework.stereotype.Service;
 
 import java.sql.Timestamp;
 import java.time.Instant;
+import java.util.Optional;
 
 @Service
 public class UserService {
@@ -129,6 +130,17 @@ public class UserService {
         headers.add(AUTHORIZATION, this.jwtService.generateJwtToken(username, this.provider.getJwtExpiration()));
 
         return headers;
+    }
+
+    public void sendResetPasswordEmail(String emailId) {
+
+        Optional<User> opt = this.userRepository.findByEmailId(emailId);
+
+        if (opt.isPresent()) {
+            this.emailService.sendResetPasswordEmail(opt.get());
+        } else {
+            logger.debug("Email doesn't exist, {}", emailId);
+        }
     }
 
 }
