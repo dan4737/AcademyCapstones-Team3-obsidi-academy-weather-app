@@ -6,13 +6,18 @@ jwt:
   issuer: 'Obsidi Academy'
   audience: WeatherApp
   prefix: 'Bearer '
-  excluded.urls: >
-    /user/login,
-    /user/signup,
-    /user/reset/*,
-    /test/**,
-    /actuator/**,
-    /error
+  excluded:
+    urls: >
+      /user/login,
+      /user/signup,
+      /user/reset/*,
+      /test/**,
+      /actuator/**,
+      /error,
+      /swagger-ui/**,
+      /swagger-ui.html,
+      /v3/api-docs/**,
+      /v3/api-docs.yaml
 
 # Open Weather API Configuration
 api:

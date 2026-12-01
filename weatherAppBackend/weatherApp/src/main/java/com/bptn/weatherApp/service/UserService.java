@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 
 import java.sql.Timestamp;
 import java.time.Instant;
+import java.time.LocalDateTime;
 
 @Service
 public class UserService {
@@ -56,7 +57,7 @@ public class UserService {
 
         user.setPassword(passwordEncoder.encode(user.getPassword()));
 
-        user.setCreatedOn(Timestamp.from(Instant.now()));
+        user.setCreatedOn(LocalDateTime.now());
 
         userRepository.save(user);
 

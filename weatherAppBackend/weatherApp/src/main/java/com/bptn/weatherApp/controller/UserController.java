@@ -16,7 +16,7 @@ public class UserController {
             LoggerFactory.getLogger(UserController.class);
 
     @Autowired
-    UserService userService;
+    private UserService userService;;
 
     @PostMapping("/signup")
     public User signup(@RequestBody User user) {
