@@ -35,6 +35,10 @@ import com.bptn.weatherApp.exception.domain.CityNotFoundException;
 import com.bptn.weatherApp.exception.domain.EmailExistException;
 import com.bptn.weatherApp.exception.domain.EmailNotFoundException;
 import com.bptn.weatherApp.exception.domain.EmailNotVerifiedException;
+import com.bptn.weatherApp.exception.domain.FavouriteCityExistsException;
+import com.bptn.weatherApp.exception.domain.FavouriteCityMaxReachedException;
+import com.bptn.weatherApp.exception.domain.FavouriteCityNotFoundException;
+import com.bptn.weatherApp.exception.domain.FavouriteCityNotUserException;
 import com.bptn.weatherApp.exception.domain.UserNotFoundException;
 import com.bptn.weatherApp.exception.domain.UsernameExistException;
 
@@ -120,6 +124,26 @@ public class ExceptionHandling implements ErrorController {
 
 	@ExceptionHandler(CityNotFoundException.class)
 	public ResponseEntity<HttpResponse> cityNotFoundException(CityNotFoundException ex) {
+		return this.createHttpResponse(BAD_REQUEST, ex.getMessage());
+	}
+
+	@ExceptionHandler(FavouriteCityExistsException.class)
+	public ResponseEntity<HttpResponse> favouriteCityExistsException(FavouriteCityExistsException ex) {
+		return this.createHttpResponse(BAD_REQUEST, ex.getMessage());
+	}
+
+	@ExceptionHandler(FavouriteCityMaxReachedException.class)
+	public ResponseEntity<HttpResponse> favouriteCityMaxReachedException(FavouriteCityMaxReachedException ex) {
+		return this.createHttpResponse(BAD_REQUEST, ex.getMessage());
+	}
+
+	@ExceptionHandler(FavouriteCityNotFoundException.class)
+	public ResponseEntity<HttpResponse> favouriteCityNotFoundException(FavouriteCityNotFoundException ex) {
+		return this.createHttpResponse(BAD_REQUEST, ex.getMessage());
+	}
+
+	@ExceptionHandler(FavouriteCityNotUserException.class)
+	public ResponseEntity<HttpResponse> favouriteCityNotUserException(FavouriteCityNotUserException ex) {
 		return this.createHttpResponse(BAD_REQUEST, ex.getMessage());
 	}
 

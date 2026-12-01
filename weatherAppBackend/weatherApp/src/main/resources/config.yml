@@ -21,6 +21,11 @@ api:
   base:
     url: https://api.openweathermap.org/data/2.5/weather
 
+# Favourite Cities Configuration
+favourite:
+  cities:
+    max: 8 # maximum number of favourite cities per user
+
 # Client Configuration
 client:
   url: http://localhost:3000

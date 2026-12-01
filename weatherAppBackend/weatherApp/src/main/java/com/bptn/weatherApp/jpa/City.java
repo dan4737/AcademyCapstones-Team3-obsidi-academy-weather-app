@@ -1,5 +1,6 @@
 package com.bptn.weatherApp.jpa;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -40,4 +41,8 @@ public class City implements Serializable {
 
     @OneToMany(mappedBy = "city")
     private List<Weather> weathers;
+
+    @JsonBackReference
+    @OneToMany(mappedBy = "city")
+    private List<FavouriteCity> favouriteCities;
 }
