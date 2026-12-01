@@ -2,6 +2,7 @@ package com.bptn.weatherApp.service;
 
 import java.sql.Timestamp;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -16,8 +17,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 
 import com.bptn.weatherApp.exception.domain.CityNotFoundException;
+import com.bptn.weatherApp.exception.domain.UserNotFoundException;
 import com.bptn.weatherApp.jpa.City;
 import com.bptn.weatherApp.jpa.Country;
+import com.bptn.weatherApp.jpa.User;
 import com.bptn.weatherApp.jpa.Weather;
 import com.bptn.weatherApp.provider.ResourceProvider;
 import com.bptn.weatherApp.repository.CityRepository;
@@ -144,6 +147,16 @@ public class WeatherService {
 		logger.debug("Weather: {}", weather);
 
 		return weather;
+	}
+
+	public List<Weather> getWeathers() {
+
+		String username = SecurityContextHolder.getContext().getAuthentication().getName();
+
+		User user = this.userRepository.findByUsername(username)
+				.orElseThrow(() -> new UserNotFoundException(String.format("Username doesn't exist, %s", username)));
+
+		return this.weatherRepository.findFirst10ByUserOrderByWeatherIdDesc(user);
 	}
 
 }
