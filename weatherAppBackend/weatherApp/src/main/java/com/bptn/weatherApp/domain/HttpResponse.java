@@ -19,6 +19,7 @@ public class HttpResponse {
 		this.httpStatus = httpStatus;
 		this.reason = reason;
 		this.message = message;
+
 	}
 
 	public Date getTimeStamp() {
