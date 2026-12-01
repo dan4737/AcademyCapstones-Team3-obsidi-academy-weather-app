@@ -240,8 +240,7 @@ public class Weather implements Serializable {
 				+ ", pressure=" + pressure + ", sunrise=" + sunrise + ", sunset=" + sunset + ", temp=" + temp
 				+ ", tempMax=" + tempMax + ", tempMin=" + tempMin + ", updatedOn=" + updatedOn
 				+ ", visibility=" + visibility + ", weatherStatusId=" + weatherStatusId
-				+ ", windDirection=" + windDirection + ", windSpeed=" + windSpeed + ", city=" + city
-				+ ", user=" + user + "]";
+				+ ", windDirection=" + windDirection + ", windSpeed=" + windSpeed + "]";
 	}
 
 }
