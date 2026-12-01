@@ -11,7 +11,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.bptn.weatherApp.jpa.City;
 import com.bptn.weatherApp.jpa.User;
 import com.bptn.weatherApp.jpa.Weather;
 import com.bptn.weatherApp.repository.UserRepository;
