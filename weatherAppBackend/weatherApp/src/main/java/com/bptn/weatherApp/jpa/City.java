@@ -1,37 +1,43 @@
 package com.bptn.weatherApp.jpa;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 import java.io.Serializable;
+import java.math.BigDecimal;
+import java.util.List;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-
-// Placeholder so Weather.city has an entity to point at.
-// Replace with the full City entity from the City exercise.
 @Entity
-@Table(name="\"City\"")
+@Table(name = "\"City\"")
+@Getter
+@Setter
 public class City implements Serializable {
+    private static final long serialVersionUID = 1L;
 
-	private static final long serialVersionUID = 1L;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "\"cityId\"")
+    private Integer cityId;
 
-	@Id
-	@GeneratedValue(strategy=GenerationType.IDENTITY)
-	@Column(name="\"cityId\"")
-	private Integer cityId;
+    @Column(precision = 38, scale = 4)
+    private BigDecimal latitude;
 
-	public City() {
+    @Column(precision = 38, scale = 4)
+    private BigDecimal longitude;
 
-	}
+    private String name;
 
-	public Integer getCityId() {
-		return cityId;
-	}
+    private String timezone;
 
-	public void setCityId(Integer cityId) {
-		this.cityId = cityId;
-	}
+    @Column(name = "\"weatherCityId\"")
+    private Integer weatherCityId;
 
+    @ManyToOne
+    @JsonManagedReference
+    @JoinColumn(name = "\"countryId\"")
+    private Country country;
+
+    @OneToMany(mappedBy = "city")
+    private List<Weather> weathers;
 }
