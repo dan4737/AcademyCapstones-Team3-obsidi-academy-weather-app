@@ -3,6 +3,7 @@ package com.bptn.weatherApp.service;
 
 import com.bptn.weatherApp.jpa.User;
 import com.bptn.weatherApp.provider.ResourceProvider;
+import com.bptn.weatherApp.security.JwtService;
 import jakarta.mail.internet.MimeMessage;
 
 import org.slf4j.Logger;
