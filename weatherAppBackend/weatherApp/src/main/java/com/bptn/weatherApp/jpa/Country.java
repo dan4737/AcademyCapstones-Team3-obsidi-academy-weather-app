@@ -14,10 +14,10 @@ public class Country implements Serializable {
 
     @Id
     @GeneratedValue(strategy= GenerationType.IDENTITY)
-    @Column(name="countryId")
+    @Column(name = "\"countryId\"")
     private Integer countryId;
 
-    @Column(name="countryCode")
+    @Column(name = "\"countryCode\"")
     private String countryCode;
 
     @JsonBackReference
