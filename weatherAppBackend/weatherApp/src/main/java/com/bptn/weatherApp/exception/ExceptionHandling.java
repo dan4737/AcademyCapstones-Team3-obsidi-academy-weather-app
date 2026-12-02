@@ -1,0 +1,194 @@
+package com.bptn.weatherApp.exception;
+
+import static org.springframework.http.HttpStatus.BAD_REQUEST;
+import static org.springframework.http.HttpStatus.FORBIDDEN;
+import static org.springframework.http.HttpStatus.INTERNAL_SERVER_ERROR;
+import static org.springframework.http.HttpStatus.METHOD_NOT_ALLOWED;
+import static org.springframework.http.HttpStatus.NOT_FOUND;
+import static org.springframework.http.HttpStatus.UNAUTHORIZED;
+
+import java.util.Objects;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.boot.webmvc.error.ErrorController;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.DisabledException;
+import org.springframework.security.authentication.LockedException;
+import org.springframework.security.core.AuthenticationException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.reactive.function.client.WebClientResponseException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
+
+import com.auth0.jwt.exceptions.JWTDecodeException;
+import com.auth0.jwt.exceptions.TokenExpiredException;
+import com.bptn.weatherApp.domain.HttpResponse;
+import com.bptn.weatherApp.exception.domain.CityNotFoundException;
+import com.bptn.weatherApp.exception.domain.EmailExistException;
+import com.bptn.weatherApp.exception.domain.EmailNotFoundException;
+import com.bptn.weatherApp.exception.domain.EmailNotVerifiedException;
+import com.bptn.weatherApp.exception.domain.FavouriteCityExistsException;
+import com.bptn.weatherApp.exception.domain.FavouriteCityMaxReachedException;
+import com.bptn.weatherApp.exception.domain.FavouriteCityNotFoundException;
+import com.bptn.weatherApp.exception.domain.FavouriteCityNotUserException;
+import com.bptn.weatherApp.exception.domain.UserNotFoundException;
+import com.bptn.weatherApp.exception.domain.UsernameExistException;
+
+import jakarta.persistence.NoResultException;
+
+@RestController
+@RestControllerAdvice
+public class ExceptionHandling implements ErrorController {
+
+	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+	private static final String TOKEN_DECODE_ERROR = "Token Decode Error";
+	private static final String TOKEN_EXPIRED_ERROR = "Token has Expired";
+	private static final String ACCOUNT_LOCKED = "Your account has been locked. Please contact administration";
+	private static final String METHOD_IS_NOT_ALLOWED = "This request method is not allowed on this endpoint. Please send a '%s' request";
+	private static final String INTERNAL_SERVER_ERROR_MSG = "An error occurred while processing the request";
+	private static final String INCORRECT_CREDENTIALS = "Username or Password is Incorrect. Please try again";
+	private static final String ACCOUNT_DISABLED = "Your account has been disabled. If this is an error, please contact administration";
+	private static final String NOT_ENOUGH_PERMISSION = "You do not have enough permission";
+	private static final String NOT_AUTHENTICATED = "You need to log in to access this URL";
+	private static final String NO_MAPPING_EXIST_URL = "There is no mapping for this URL";
+	private static final String ERROR_PATH = "/error";
+
+	@ExceptionHandler(JWTDecodeException.class)
+	public ResponseEntity<HttpResponse> tokenDecodeException() {
+		return this.createHttpResponse(BAD_REQUEST, TOKEN_DECODE_ERROR);
+	}
+
+	@ExceptionHandler(DisabledException.class)
+	public ResponseEntity<HttpResponse> accountDisabledException() {
+		return this.createHttpResponse(BAD_REQUEST, ACCOUNT_DISABLED);
+	}
+
+	@ExceptionHandler(BadCredentialsException.class)
+	public ResponseEntity<HttpResponse> badCredentialsException() {
+		return this.createHttpResponse(BAD_REQUEST, INCORRECT_CREDENTIALS);
+	}
+
+	@ExceptionHandler(AccessDeniedException.class)
+	public ResponseEntity<HttpResponse> accessDeniedException() {
+		return this.createHttpResponse(FORBIDDEN, NOT_ENOUGH_PERMISSION);
+	}
+
+	@ExceptionHandler(AuthenticationException.class)
+	public ResponseEntity<HttpResponse> authenticationException() {
+		return this.createHttpResponse(FORBIDDEN, NOT_AUTHENTICATED);
+	}
+
+	@ExceptionHandler(LockedException.class)
+	public ResponseEntity<HttpResponse> lockedException() {
+		return this.createHttpResponse(UNAUTHORIZED, ACCOUNT_LOCKED);
+	}
+
+	@ExceptionHandler(TokenExpiredException.class)
+	public ResponseEntity<HttpResponse> tokenExpiredException() {
+		return this.createHttpResponse(UNAUTHORIZED, TOKEN_EXPIRED_ERROR);
+	}
+
+	@ExceptionHandler(EmailExistException.class)
+	public ResponseEntity<HttpResponse> emailExistException(EmailExistException ex) {
+		return this.createHttpResponse(BAD_REQUEST, ex.getMessage());
+	}
+
+	@ExceptionHandler(UsernameExistException.class)
+	public ResponseEntity<HttpResponse> usernameExistException(UsernameExistException ex) {
+		return this.createHttpResponse(BAD_REQUEST, ex.getMessage());
+	}
+
+	@ExceptionHandler(EmailNotFoundException.class)
+	public ResponseEntity<HttpResponse> emailNotFoundException(EmailNotFoundException ex) {
+		return this.createHttpResponse(BAD_REQUEST, ex.getMessage());
+	}
+
+	@ExceptionHandler(EmailNotVerifiedException.class)
+	public ResponseEntity<HttpResponse> emailNotVerifiedException(EmailNotVerifiedException ex) {
+		return this.createHttpResponse(BAD_REQUEST, ex.getMessage());
+	}
+
+	@ExceptionHandler(UserNotFoundException.class)
+	public ResponseEntity<HttpResponse> userNotFoundException(UserNotFoundException ex) {
+		return this.createHttpResponse(BAD_REQUEST, ex.getMessage());
+	}
+
+	@ExceptionHandler(CityNotFoundException.class)
+	public ResponseEntity<HttpResponse> cityNotFoundException(CityNotFoundException ex) {
+		return this.createHttpResponse(BAD_REQUEST, ex.getMessage());
+	}
+
+	@ExceptionHandler(FavouriteCityExistsException.class)
+	public ResponseEntity<HttpResponse> favouriteCityExistsException(FavouriteCityExistsException ex) {
+		return this.createHttpResponse(BAD_REQUEST, ex.getMessage());
+	}
+
+	@ExceptionHandler(FavouriteCityMaxReachedException.class)
+	public ResponseEntity<HttpResponse> favouriteCityMaxReachedException(FavouriteCityMaxReachedException ex) {
+		return this.createHttpResponse(BAD_REQUEST, ex.getMessage());
+	}
+
+	@ExceptionHandler(FavouriteCityNotFoundException.class)
+	public ResponseEntity<HttpResponse> favouriteCityNotFoundException(FavouriteCityNotFoundException ex) {
+		return this.createHttpResponse(BAD_REQUEST, ex.getMessage());
+	}
+
+	@ExceptionHandler(FavouriteCityNotUserException.class)
+	public ResponseEntity<HttpResponse> favouriteCityNotUserException(FavouriteCityNotUserException ex) {
+		return this.createHttpResponse(BAD_REQUEST, ex.getMessage());
+	}
+
+	@ExceptionHandler(WebClientResponseException.class)
+	public ResponseEntity<HttpResponse> webClientResponseException(WebClientResponseException ex) {
+		return this.createHttpResponse(BAD_REQUEST, this.maskApiId(ex.getMessage()));
+	}
+
+	@ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+	public ResponseEntity<HttpResponse> methodNotSupportedException(HttpRequestMethodNotSupportedException ex) {
+		HttpMethod supportedMethod = Objects.requireNonNull(ex.getSupportedHttpMethods()).iterator().next();
+		return this.createHttpResponse(METHOD_NOT_ALLOWED, String.format(METHOD_IS_NOT_ALLOWED, supportedMethod));
+	}
+
+	@ExceptionHandler(NoResultException.class)
+	public ResponseEntity<HttpResponse> notFoundException(NoResultException exception) {
+		logger.error(exception.getMessage());
+		return this.createHttpResponse(NOT_FOUND, exception.getMessage());
+	}
+
+	// Unknown URLs raise this exception; without a handler the catch-all below would report them as 500
+	@ExceptionHandler(NoResourceFoundException.class)
+	public ResponseEntity<HttpResponse> noResourceFoundException() {
+		return this.createHttpResponse(NOT_FOUND, NO_MAPPING_EXIST_URL);
+	}
+
+	@ExceptionHandler(Exception.class)
+	public ResponseEntity<HttpResponse> internalServerErrorException(Exception exception) {
+		logger.error(exception.getMessage(), exception);
+		return this.createHttpResponse(INTERNAL_SERVER_ERROR, INTERNAL_SERVER_ERROR_MSG);
+	}
+
+	@GetMapping(ERROR_PATH)
+	public ResponseEntity<HttpResponse> notFound404() {
+		return this.createHttpResponse(NOT_FOUND, NO_MAPPING_EXIST_URL);
+	}
+
+	private ResponseEntity<HttpResponse> createHttpResponse(HttpStatus httpStatus, String message) {
+		return new ResponseEntity<>(new HttpResponse(httpStatus.value(), httpStatus,
+				httpStatus.getReasonPhrase().toUpperCase(), message), httpStatus);
+	}
+
+	// Hides the OpenWeather API key when an upstream error message echoes the request URL
+	private String maskApiId(String str) {
+		return str.replaceAll("appid=[^&\\s\"]*", "appid=****");
+	}
+
+}

@@ -2,6 +2,7 @@ package com.bptn.weatherApp.jpa;
 
 import java.io.Serializable;
 import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -49,11 +50,15 @@ public class User implements Serializable {
 	private Boolean emailVerified;
 
 	@Column(name="\"createdOn\"")
-	private Timestamp createdOn;
+	private LocalDateTime createdOn;
 
 	@JsonIgnore
 	@OneToMany(mappedBy="user", fetch=FetchType.EAGER)
 	private List<Weather> weathers;
+
+	@JsonIgnore
+	@OneToMany(mappedBy="user", fetch=FetchType.EAGER)
+	private List<FavouriteCity> favouriteCities;
 
 	public User() {
 
@@ -123,11 +128,11 @@ public class User implements Serializable {
 		this.emailVerified = emailVerified;
 	}
 
-	public Timestamp getCreatedOn() {
+	public LocalDateTime getCreatedOn() {
 		return createdOn;
 	}
 
-	public void setCreatedOn(Timestamp createdOn) {
+	public void setCreatedOn(LocalDateTime createdOn) {
 		this.createdOn = createdOn;
 	}
 
@@ -137,6 +142,14 @@ public class User implements Serializable {
 
 	public void setWeathers(List<Weather> weathers) {
 		this.weathers = weathers;
+	}
+
+	public List<FavouriteCity> getFavouriteCities() {
+		return favouriteCities;
+	}
+
+	public void setFavouriteCities(List<FavouriteCity> favouriteCities) {
+		this.favouriteCities = favouriteCities;
 	}
 
 	@Override
