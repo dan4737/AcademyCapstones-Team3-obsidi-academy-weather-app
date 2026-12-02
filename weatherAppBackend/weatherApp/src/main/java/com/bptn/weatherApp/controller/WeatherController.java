@@ -2,6 +2,7 @@ package com.bptn.weatherApp.controller;
 
 import java.util.List;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,6 +34,7 @@ public class WeatherController {
 	}
 
 	@GetMapping
+	@SecurityRequirement(name = "bearerAuth")
 	public List<Weather> getWeather() {
 
 		logger.debug("Retrieving Weather List");
