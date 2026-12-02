@@ -41,9 +41,9 @@ export const signUpApi = async (
       response = frameResponse(0, err.response.data.message);
     }
     console.log(err);
-  } finally {
-    return response;
   }
+
+  return response;
 };
 
 export const verifyEmailApi = async (token) => {
@@ -62,9 +62,9 @@ export const verifyEmailApi = async (token) => {
       response = frameResponse(0, err.response.data.message);
     }
     console.log(err);
-  } finally {
-    return response;
   }
+
+  return response;
 };
 
 //login API from the backend
@@ -85,9 +85,9 @@ export const loginApi = async (username, password) => {
     if (err.response) {
       response = frameResponse(0, err.response.data.message);
     }
-  } finally {
-    return response;
   }
+
+  return response;
 };
 
 export const resetEmailLinkApi = async (emailId) => {
@@ -104,9 +104,9 @@ export const resetEmailLinkApi = async (emailId) => {
       response = frameResponse(0, err.response.data.message);
     }
     console.log(err);
-  } finally {
-    return response;
   }
+
+  return response;
 };
 
 //resetPassword API from the backend which requires token and password to be passed
@@ -128,9 +128,9 @@ export const resetPasswordApi = async (token, password) => {
       response = frameResponse(0, err.response.data.message);
     }
     console.log(err);
-  } finally {
-    return response;
   }
+
+  return response;
 };
 
 // This function gets weather data from an API using axios and returns the response
@@ -169,10 +169,9 @@ export const getHistoryWeatherDataApi = async (token) => {
       response = frameResponse(0, err.response.data.message);
     }
     console.log(err); // Log the error in the console
-
-  } finally { // Regardless of success or failure, return the response variable
-    return response;
   }
+
+  return response;
 };
 
 // API to fetch all the favourite cities added by the user
@@ -190,9 +189,9 @@ export const getFavouriteCitiesApi = async (token) => {
       response = frameResponse(0, err.response.data.message);
     }
     console.log(err);
-  } finally {
-    return response;
   }
+
+  return response;
 };
 
 // API to delete a favourite city of the user, favouriteCityId is the id of the favourite city record
@@ -210,9 +209,9 @@ export const deleteFavouriteCityApi = async (token, favouriteCityId) => {
       response = frameResponse(0, err.response.data.message);
     }
     console.log(err);
-  } finally {
-    return response;
   }
+
+  return response;
 };
 
 // API to add a city to the favourite cities of the user, cityId is the id of the city
@@ -231,7 +230,7 @@ export const createFavouriteCityApi = async (token, cityId) => {
       response = frameResponse(0, err.response.data.message);
     }
     console.log(err);
-  } finally {
-    return response;
   }
+
+  return response;
 };

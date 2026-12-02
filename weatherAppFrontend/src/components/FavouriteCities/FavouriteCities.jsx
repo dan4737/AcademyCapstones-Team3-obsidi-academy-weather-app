@@ -16,12 +16,8 @@ const FavouriteCities = ({ currentUser }) => {
   //loading: used to show/hide the loading indicator
   const [loading, setLoading] = useState(true);
 
-  //fetch all the favourite cities added by the user
-  const getMyFavouriteCities = async () => {
-    setLoading(true);
-
-    const apiResponse = await getFavouriteCitiesApi(currentUser.token);
-
+  //update the state variables based on the response received from the API
+  const handleApiResponse = (apiResponse) => {
     if (apiResponse.status === 1) {
       setFavouriteCities(apiResponse.payLoad.favouriteCities);
     } else if (apiResponse.payLoad === "Token has Expired") {
@@ -33,9 +29,19 @@ const FavouriteCities = ({ currentUser }) => {
     setLoading(false);
   };
 
+  //fetch all the favourite cities added by the user, used to reload after a delete
+  const getMyFavouriteCities = async () => {
+    setLoading(true);
+
+    handleApiResponse(await getFavouriteCitiesApi(currentUser.token));
+  };
+
+  //fetch the favourite cities when the component mounts
   useEffect(() => {
-    getMyFavouriteCities();
-  }, []);
+    getFavouriteCitiesApi(currentUser.token).then((apiResponse) => {
+      handleApiResponse(apiResponse);
+    });
+  }, [currentUser.token]);
 
   //if the session has expired render TokenExpirationPage
   if (tokenExpired) {

@@ -42,6 +42,11 @@ const DisplayWeatherData = ({ apiResponse, currentUser }) => {
 
   //add the current city to the favourite cities
   const addFavouriteCity = async () => {
+    //nothing to do if the city is already a favourite
+    if (checkIsFavourite(favouriteCities)) {
+      return;
+    }
+
     const response = await createFavouriteCityApi(
       currentUser.token,
       apiResponse.city.cityId
@@ -57,8 +62,16 @@ const DisplayWeatherData = ({ apiResponse, currentUser }) => {
 
   // fetch the favourite cities
   useEffect(() => {
-    getMyFavouriteCities();
-  }, []);
+    getFavouriteCitiesApi(currentUser.token).then((response) => {
+      if (response.status === 1) {
+        const cities = response.payLoad.favouriteCities;
+        setFavouriteCities(cities);
+        setIsFavourite(
+          cities.some((item) => item.city.cityId === apiResponse.city.cityId)
+        );
+      }
+    });
+  }, [currentUser.token, apiResponse.city.cityId]);
 
   //getting the icon from the weather response
   let iconCode = apiResponse.icon;

@@ -68,6 +68,7 @@ const WeatherData = ({ currentUser }) => {
   // fetch the data
   useEffect(() => {
     // set loading to true
+    // oxlint-disable-next-line react/set-state-in-effect
     setLoading(true);
 
     getWeatherDataApi(currentUser.token, location, save)
@@ -87,6 +88,8 @@ const WeatherData = ({ currentUser }) => {
           setTokenExpired(true);
         }
       });
+    // The lesson re-fetches only when the location changes.
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [location]);
 
   // error message

@@ -38,5 +38,7 @@ const AppContextProvider = ({ children }) => {
     );
 };
 
+// The lesson keeps the context and its provider in this one file; this rule only affects hot reload during development.
+// oxlint-disable-next-line react/only-export-components
 export { AppContext };
 export default AppContextProvider;
