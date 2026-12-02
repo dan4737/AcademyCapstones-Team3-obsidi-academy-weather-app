@@ -174,3 +174,64 @@ export const getHistoryWeatherDataApi = async (token) => {
     return response;
   }
 };
+
+// API to fetch all the favourite cities added by the user
+export const getFavouriteCitiesApi = async (token) => {
+  let response = frameResponse();
+  try {
+    const url = `${API_BASE_URL}/favourites`;
+    const headers = { headers: { Authorization: frameToken(token) } };
+    const apiResponse = await axios.get(url, headers);
+    if (apiResponse.status === 200) {
+      response = frameResponse(1, apiResponse.data);
+    }
+  } catch (err) {
+    if (err.response) {
+      response = frameResponse(0, err.response.data.message);
+    }
+    console.log(err);
+  } finally {
+    return response;
+  }
+};
+
+// API to delete a favourite city of the user, favouriteCityId is the id of the favourite city record
+export const deleteFavouriteCityApi = async (token, favouriteCityId) => {
+  let response = frameResponse();
+  try {
+    const url = `${API_BASE_URL}/favourites/${favouriteCityId}`;
+    const headers = { headers: { Authorization: frameToken(token) } };
+    const apiResponse = await axios.delete(url, headers);
+    if (apiResponse.status === 200) {
+      response = frameResponse(1, apiResponse.data);
+    }
+  } catch (err) {
+    if (err.response) {
+      response = frameResponse(0, err.response.data.message);
+    }
+    console.log(err);
+  } finally {
+    return response;
+  }
+};
+
+// API to add a city to the favourite cities of the user, cityId is the id of the city
+export const createFavouriteCityApi = async (token, cityId) => {
+  let response = frameResponse();
+  try {
+    const url = `${API_BASE_URL}/favourites/${cityId}`;
+    const headers = { headers: { Authorization: frameToken(token) } };
+    //in POST the second parameter is body ,since we dont have it, its set to null
+    const apiResponse = await axios.post(url, null, headers);
+    if (apiResponse.status === 200) {
+      response = frameResponse(1, apiResponse.data);
+    }
+  } catch (err) {
+    if (err.response) {
+      response = frameResponse(0, err.response.data.message);
+    }
+    console.log(err);
+  } finally {
+    return response;
+  }
+};
