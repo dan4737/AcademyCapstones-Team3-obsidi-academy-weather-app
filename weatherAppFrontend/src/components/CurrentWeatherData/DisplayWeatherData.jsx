@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { BsEye, BsWater, BsThermometer, BsWind } from "react-icons/bs";
 import {
   WiCelsius,
@@ -10,8 +10,56 @@ import {
 } from "react-icons/wi";
 
 import { TbWorldLatitude, TbWorldLongitude } from "react-icons/tb";
+//Star icon to add the city to the favourite cities
+import { AiFillStar, AiOutlineStar } from "react-icons/ai";
+import { toast } from "react-hot-toast";
 
-const DisplayWeatherData = ({ apiResponse }) => {
+import {
+  createFavouriteCityApi,
+  getFavouriteCitiesApi,
+} from "../../util/ApiUtil";
+
+const DisplayWeatherData = ({ apiResponse, currentUser }) => {
+  //favouriteCities: store the favourite cities of the user into an array
+  const [favouriteCities, setFavouriteCities] = useState([]);
+  //isFavourite: used to track if the current city is already a favourite city
+  const [isFavourite, setIsFavourite] = useState(false);
+
+  //check if the current city is already among the favourite cities
+  const checkIsFavourite = (cities) => {
+    return cities.some((item) => item.city.cityId === apiResponse.city.cityId);
+  };
+
+  //fetch the favourite cities of the user and update the favourite flag
+  const getMyFavouriteCities = async () => {
+    const response = await getFavouriteCitiesApi(currentUser.token);
+
+    if (response.status === 1) {
+      setFavouriteCities(response.payLoad.favouriteCities);
+      setIsFavourite(checkIsFavourite(response.payLoad.favouriteCities));
+    }
+  };
+
+  //add the current city to the favourite cities
+  const addFavouriteCity = async () => {
+    const response = await createFavouriteCityApi(
+      currentUser.token,
+      apiResponse.city.cityId
+    );
+
+    if (response.status === 1) {
+      toast(`${apiResponse.city.name} has been added to your favourite cities`);
+      getMyFavouriteCities();
+    } else {
+      toast(response.payLoad);
+    }
+  };
+
+  // fetch the favourite cities
+  useEffect(() => {
+    getMyFavouriteCities();
+  }, []);
+
   //getting the icon from the weather response
   let iconCode = apiResponse.icon;
 
@@ -33,6 +81,24 @@ const DisplayWeatherData = ({ apiResponse }) => {
           </div>
           {/* date */}
           <div>Last Updated: {apiResponse.updatedOn}</div>
+        </div>
+        {/* favourite city star */}
+        <div className="ml-auto text-4xl">
+          {isFavourite ? (
+            <AiFillStar
+              title="Already in your favourite cities"
+              className="text-yellow-400"
+            />
+          ) : (
+            <button
+              type="button"
+              title="Add to favourite cities"
+              onClick={addFavouriteCity}
+              className="cursor-pointer hover:text-yellow-400"
+            >
+              <AiOutlineStar />
+            </button>
+          )}
         </div>
       </div>
       {/* card body */}
