@@ -5,6 +5,8 @@ import * as Yup from "yup";
 import toast from "react-hot-toast";
 import { useNavigate, useParams } from "react-router-dom";
 
+import { verifyEmailApi } from "../util/ApiUtil";
+
 const emailVerificationSchema = Yup.object().shape({
   verificationCode: Yup.string().required(
     "Email verification code is required"
@@ -16,8 +18,15 @@ const VerifyEmail = () => {
   let navigate = useNavigate(); //useNavigate hook which helps us to re-direct to the respective route
 
   const onFormSubmit = async (values) => {
-    console.log(values);
-    toast("Email verification code is present in console.log");
+    //call the verifyEmail API and pass the field value which has verificationCode
+    const apiResponse = await verifyEmailApi(values.verificationCode);
+
+    if (apiResponse.status === 1) {
+      navigate("/login");
+      toast("Congratulations your email has been successfully verified");
+    } else {
+      toast(apiResponse.payLoad);
+    }
   };
 
   return (
