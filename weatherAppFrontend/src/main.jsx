@@ -1,6 +1,6 @@
 import { createRoot } from "react-dom/client";
 import "./index.css";
-import App from "./App";
+import App from "./App/App";
 import AppContextProvider from "./Context/applicationContext";
 import { CookiesProvider } from "react-cookie";
 import { Toaster } from "react-hot-toast";
