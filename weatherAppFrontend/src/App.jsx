@@ -1,0 +1,22 @@
+import React from "react";
+import { Route, Routes, Navigate } from "react-router-dom";
+import Login from "./user/Login";
+import Signup from "./user/Signup";
+import ResetEmailLink from "./user/ResetEmailLink";
+import ResetPassword from "./user/ResetPassword";
+import VerifyEmail from "./user/VerifyEmail";
+
+const App = () => {
+  return (
+    <Routes>
+      <Route exact path="/login" element={<Login />} />
+      <Route exact path="/signup" element={<Signup />} />
+      <Route exact path="/forgot" element={<ResetEmailLink />} />
+      <Route exact path="/reset/:resetToken" element={<ResetPassword />} />
+      <Route exact path="/verify/:verifyToken" element={<VerifyEmail />} />
+      <Route path="*" element={<Navigate to="/login" />} />
+    </Routes>
+  );
+};
+
+export default App;

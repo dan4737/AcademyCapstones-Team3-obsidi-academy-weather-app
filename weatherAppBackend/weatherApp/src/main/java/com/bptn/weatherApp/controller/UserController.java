@@ -60,4 +60,12 @@ public class UserController {
 
         this.userService.sendResetPasswordEmail(emailId);
     }
+
+    @PostMapping("/reset")
+    public void passwordReset(@RequestParam String password) {
+
+        logger.debug("Resetting Password, password: {}", password);
+
+        this.userService.resetPassword(password);
+    }
 }
