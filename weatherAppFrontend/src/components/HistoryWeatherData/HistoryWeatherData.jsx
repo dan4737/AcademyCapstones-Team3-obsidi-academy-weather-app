@@ -9,6 +9,8 @@ import NoHistoryWeatherPresent from "./NoHistoryWeatherPresent";
 
 import LoadingIndicator from "../LoadingIndicator/LoadingIndicator";
 
+import TokenExpirationPage from "../TokenExpirationPage/TokenExpirationPage";
+
 import { toast } from "react-hot-toast";
 
 const HistoryWeatherData = ({ currentUser }) => {
@@ -49,6 +51,11 @@ const HistoryWeatherData = ({ currentUser }) => {
 
     setLoading(false);
   };
+
+  //if the session has expired render TokenExpirationPage
+  if (tokenExpired) {
+    return <TokenExpirationPage />;
+  }
 
   //show the loading indicator while the data is being fetched
   if (loading) {
