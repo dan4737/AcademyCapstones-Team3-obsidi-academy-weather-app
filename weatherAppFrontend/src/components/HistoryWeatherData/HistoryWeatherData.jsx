@@ -23,10 +23,6 @@ const HistoryWeatherData = ({ currentUser }) => {
   //loading: used to show/hide the loading indicator
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    getMyResults();
-  }, []);
-
   //fetch all the weather data the user has searched for
   const getMyResults = async () => {
     setLoading(true);
@@ -51,6 +47,13 @@ const HistoryWeatherData = ({ currentUser }) => {
 
     setLoading(false);
   };
+
+  // The lesson fetches once on mount with an empty dependency array.
+  /* oxlint-disable react/set-state-in-effect, react-hooks/exhaustive-deps */
+  useEffect(() => {
+    getMyResults();
+  }, []);
+  /* oxlint-enable react/set-state-in-effect, react-hooks/exhaustive-deps */
 
   //if the session has expired render TokenExpirationPage
   if (tokenExpired) {

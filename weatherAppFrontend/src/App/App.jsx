@@ -24,6 +24,8 @@ const App = () => {
 
   useEffect(() => {
     if (userData) {
+      // The lesson syncs the cookie data into state inside this effect.
+      // oxlint-disable-next-line react/set-state-in-effect
       setCurrentUser(userData);
       setIsAuthenticated(true);
     } else {
