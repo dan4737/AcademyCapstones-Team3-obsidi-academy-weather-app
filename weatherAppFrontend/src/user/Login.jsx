@@ -39,17 +39,19 @@ const Login = () => {
   let navigate = useNavigate(); //useNavigate hook which helps us to re-direct to the respective route
   const appContext = useContext(AppContext); //useContext hook which helps to make use of AppContext
 
-  const onFormSubmit = async (values) => {
-    //call the login API and pass the field values
+  const onFormSubmit = async (values, actions) => {
+    //call the loginApi and pass the field values
     const apiResponse = await loginApi(values.username, values.password);
     const payLoad = apiResponse.payLoad;
 
     if (apiResponse.status === 1) {
-      //store the username and token in the cookie
-      appContext.setSession(payLoad);
+      appContext.setSession(payLoad); //storing the token and username into cookies
+      console.log(payLoad);
+      navigate("/");
       toast("Login successful");
     } else {
-      toast(payLoad);
+      actions.resetForm(); // reset form
+      toast(apiResponse.payLoad);
     }
   };
 
