@@ -40,6 +40,7 @@ public class City implements Serializable {
     @JoinColumn(name = "\"countryId\"")
     private Country country;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "city")
     @JsonIgnore
     private List<Weather> weathers;
