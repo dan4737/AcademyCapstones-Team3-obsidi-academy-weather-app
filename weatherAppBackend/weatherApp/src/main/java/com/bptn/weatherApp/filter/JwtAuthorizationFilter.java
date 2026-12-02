@@ -45,18 +45,12 @@ public class JwtAuthorizationFilter extends OncePerRequestFilter {
         logger.debug("Running Jwt Filter, URL: {}, Method: {}", req.getRequestURL(), req.getMethod());
 
         try {
-
-            /* Requests with method = OPTIONS are not validated. */
             if ( !req.getMethod().equalsIgnoreCase(OPTIONS.name()) ) {
 
                 String header = req.getHeader(AUTHORIZATION); /* Get the Header from the request.*/
 
-                /* Check if the JWT is present in the Header and starts with the JWT Prefix. */
                 if ( this.isJwtPrefixValid(header) ){
-                    /* Validate the JWT and get the username from it. */
                     String username = this.jwtService.getSubject(header.substring(7));
-
-                    /* Set the username in the Spring Security context for later use. */
                     SecurityContextHolder.getContext().setAuthentication(this.getAuthentication(username, req));
                     logger.debug("User Authorized: {}", username);
                 }
@@ -84,4 +78,5 @@ public class JwtAuthorizationFilter extends OncePerRequestFilter {
                 .filter(h -> h.startsWith(this.provider.getJwtPrefix()))
                 .isPresent();
     }
+
 }

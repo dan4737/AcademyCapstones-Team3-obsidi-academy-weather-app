@@ -42,6 +42,7 @@ public class City implements Serializable {
 
     @JsonIgnore
     @OneToMany(mappedBy = "city")
+    @JsonIgnore
     private List<Weather> weathers;
 
     @JsonBackReference
