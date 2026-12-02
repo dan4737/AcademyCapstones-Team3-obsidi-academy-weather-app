@@ -12,6 +12,8 @@ import DisplayWeatherData from "./DisplayWeatherData";
 // Import the getWeatherDataApi function from the ApiUtil file
 import { getWeatherDataApi } from "../../util/ApiUtil";
 
+import TokenExpirationPage from "../TokenExpirationPage/TokenExpirationPage";
+
 import { toast } from "react-hot-toast";
 
 const WeatherData = ({ currentUser }) => {
@@ -95,6 +97,11 @@ const WeatherData = ({ currentUser }) => {
     // clear timer
     return () => clearTimeout(timer);
   }, [errorMsg]);
+
+  //if the token has expired render TokenExpirationPage
+  if (tokenExpired) {
+    return <TokenExpirationPage />;
+  }
 
   // if data is false show the loading icon
   if (!data) {
