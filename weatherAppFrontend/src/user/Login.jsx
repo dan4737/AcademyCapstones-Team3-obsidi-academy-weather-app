@@ -1,9 +1,9 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import BPTN from "../images/BPTN.png";
 import toast from "react-hot-toast";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 //Eye icon to display or hide password
 import { AiFillEyeInvisible, AiFillEye } from "react-icons/ai";
 
@@ -13,6 +13,9 @@ import {
   PASSWORD_MIN_LENGTH,
   PASSWORD_MAX_LENGTH,
 } from "../common/constants";
+
+import { loginApi } from "../util/ApiUtil";
+import { AppContext } from "../Context/applicationContext";
 
 //yup validations for all fields in the login page
 const LoginSchema = Yup.object().shape({
@@ -33,9 +36,21 @@ const LoginSchema = Yup.object().shape({
 const Login = () => {
   const [open, setOpen] = useState(false);
 
+  let navigate = useNavigate(); //useNavigate hook which helps us to re-direct to the respective route
+  const appContext = useContext(AppContext); //useContext hook which helps to make use of AppContext
+
   const onFormSubmit = async (values) => {
-    console.log(values);
-    toast("Login successful.Check console.log for values");
+    //call the login API and pass the field values
+    const apiResponse = await loginApi(values.username, values.password);
+    const payLoad = apiResponse.payLoad;
+
+    if (apiResponse.status === 1) {
+      //store the username and token in the cookie
+      appContext.setSession(payLoad);
+      toast("Login successful");
+    } else {
+      toast(payLoad);
+    }
   };
 
   // handle toggle for Eye icon
