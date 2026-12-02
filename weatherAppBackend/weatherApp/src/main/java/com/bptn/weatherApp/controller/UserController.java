@@ -40,7 +40,7 @@ public class UserController {
     @PostMapping("/login")
     public ResponseEntity<User> login(@RequestBody User user) {
 
-        logger.debug("Authenticating, username: {}, password: {}", user.getUsername(), user.getPassword());
+        logger.debug("Authenticating, username: {}", user.getUsername());
 
         /* Spring Security Authentication. */
         user = this.userService.authenticate(user);
