@@ -108,3 +108,27 @@ export const resetEmailLinkApi = async (emailId) => {
     return response;
   }
 };
+
+//resetPassword API from the backend which requires token and password to be passed
+export const resetPasswordApi = async (token, password) => {
+  let response = frameResponse();
+
+  try {
+    // password is passed as request parameter (encoded, since it contains special characters such as # and &)
+    const url = `${API_BASE_URL}/user/reset?password=${encodeURIComponent(password)}`;
+    const headers = { headers: { Authorization: frameToken(token) } };
+    //in POST the second parameter is body ,since we dont have it, its set to null
+    const apiResponse = await axios.post(url, null, headers);
+
+    if (apiResponse.status === 200) {
+      response = frameResponse(1);
+    }
+  } catch (err) {
+    if (err.response) {
+      response = frameResponse(0, err.response.data.message);
+    }
+    console.log(err);
+  } finally {
+    return response;
+  }
+};

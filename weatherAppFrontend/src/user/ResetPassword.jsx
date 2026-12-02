@@ -9,6 +9,8 @@ import { AiFillEyeInvisible, AiFillEye } from "react-icons/ai";
 
 import { PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH } from "../common/constants";
 
+import { resetPasswordApi } from "../util/ApiUtil";
+
 //yup validations for password and confirmPassword fields in the ResetPassword page
 const ResetPasswordSchema = Yup.object().shape({
   password: Yup.string()
@@ -39,10 +41,22 @@ const ResetPassword = () => {
 
   let navigate = useNavigate(); //useNavigate hook which helps us to re-direct to the respective route
 
-  const onFormSubmit = async (values) => {
-    toast("Token and password is displayed in console.log");
-    console.log(verificationToken)
-    console.log(values.password);
+  const onFormSubmit = async (values, actions) => {
+    //call the resetPassword API and pass field values
+    const apiResponse = await resetPasswordApi(
+      verificationToken,
+      values.password
+    );
+
+    if (apiResponse.status === 1) {
+      navigate("/login");
+      toast(
+        "Your password has been reset successfully.Please proceed to login"
+      );
+    } else {
+      actions.resetForm();
+      toast(apiResponse.payLoad);
+    }
   };
 
   // handle toggle for Eye icon
