@@ -12,7 +12,7 @@ const App = () => {
       <Route exact path="/login" element={<Login />} />
       <Route exact path="/signup" element={<Signup />} />
       <Route exact path="/resetEmailLink" element={<ResetEmailLink />} />
-      <Route exact path="/reset/:resetToken" element={<ResetPassword />} />
+      <Route exact path="/reset/:verificationToken" element={<ResetPassword />} />
       <Route exact path="/verify/:verificationCode" element={<VerifyEmail />} />
       <Route path="*" element={<Navigate to="/login" />} />
     </Routes>
