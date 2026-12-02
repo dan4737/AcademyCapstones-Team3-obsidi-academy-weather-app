@@ -32,19 +32,19 @@ spring:
     time-zone: America/Toronto
     date-format: "yyyy-MM-dd HH:mm:ss"
 
-  # Email Settings
+   # Email Settings
   mail:
-    username: obsidicohort11team3@gmail.com
-    password: yztc oweh bimj mmku
-    host: smtp.gmail.com
-    port: 587
-    protocol: smtp
-    properties:
-      mail:
-        smtp:
-          auth: true
-          starttls:
-            enable: true
+      username: obsidicohort11team3@gmail.com
+      password: yztc oweh bimj mmku
+      host: smtp.gmail.com
+      port: 587
+      protocol: smtp
+      properties:
+          mail:
+            smtp:
+              auth: true
+              starttls:
+                enable: true
 
   sql:
     init:
