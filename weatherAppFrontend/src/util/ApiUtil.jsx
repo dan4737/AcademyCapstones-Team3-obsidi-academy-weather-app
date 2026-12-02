@@ -153,3 +153,24 @@ export const getWeatherDataApi = async (token, location, save) => {
   // Return the response from the API
   return apiResponse;
 };
+
+// API to fetch all weather data searched by the user
+export const getHistoryWeatherDataApi = async (token) => {
+  let response = frameResponse();
+  try {
+    const url = `${API_BASE_URL}/weathers`; // API endpoint to fetch weather data
+    const headers = { headers: { Authorization: frameToken(token) } }; // Pass token in the request headers
+    const apiResponse = await axios.get(url, headers); // Make API call to fetch weather data
+    if (apiResponse.status === 200) { // Check if response status is success
+      response = frameResponse(1, apiResponse.data);
+    }
+  } catch (err) { // Catch any errors that may occur during the API call
+    if (err.response) {
+      response = frameResponse(0, err.response.data.message);
+    }
+    console.log(err); // Log the error in the console
+
+  } finally { // Regardless of success or failure, return the response variable
+    return response;
+  }
+};
