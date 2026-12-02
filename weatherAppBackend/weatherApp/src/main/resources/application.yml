@@ -1,3 +1,8 @@
+
+# ==========================================
+# COMMON CONFIGURATION
+# ==========================================
+
 logging:
   level:
     web: DEBUG
@@ -11,44 +16,37 @@ management:
       exposure:
         include: "*"
 
-# Active Profile
 spring:
-  # Load DB_URL / DB_USERNAME / DB_PASSWORD from .env. Both locations are checked so it
-  # works whether the app is started from weatherAppBackend/weatherApp or the repo root.
+  # Load environment variables
   config:
     import:
       - "optional:file:.env[.properties]"
       - "optional:file:weatherAppBackend/weatherApp/.env[.properties]"
 
-  # No spring.profiles.active here: with none set, Spring uses the "default" profile.
-  # Override with SPRING_PROFILES_ACTIVE=prod (or test) when needed.
-
-  # DevTools Enabled
+  # DevTools
   devtools:
     add-properties: true
 
-  # Jackson Settings
+  # Jackson
   jackson:
     time-zone: America/Toronto
     date-format: "yyyy-MM-dd HH:mm:ss"
 
-   # Email Settings
+  # Email
   mail:
-      username: obsidicohort11team3@gmail.com
-      password: ${EMAIL_PASSWORD}
-      host: smtp.gmail.com
-      port: 587
-      protocol: smtp
-      properties:
-          mail:
-            smtp:
-              auth: true
-              starttls:
-                enable: true
+    username: obsidicohort11team3@gmail.com
+    password: ${EMAIL_PASSWORD}
+    host: smtp.gmail.com
+    port: 587
+    protocol: smtp
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
 
-  sql:
-    init:
-      continue-on-error: false
+  # JPA common settings
   jpa:
     show-sql: true
     open-in-view: false
@@ -58,32 +56,50 @@ spring:
           sharedCache:
             mode: ENABLE_SELECTIVE
       hibernate:
-        '[format_sql]': true
+        format_sql: true
     hibernate:
-      naming.physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
-
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
 
 ---
-  # Default Profile
+# ==========================================
+# DEFAULT PROFILE
+# ==========================================
+
 spring:
   config:
     activate:
       on-profile: default
 
-  # Database Settings
   datasource:
     url: ${DB_URL}
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
     hikari:
       maximum-pool-size: 2
+
   jpa:
     hibernate:
       ddl-auto: validate
 
+  # Flyway
+  flyway:
+    enabled: true
+    url: ${DB_URL}
+    user: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    schemas: public
+    default-schema: public
+    baseline-on-migrate: true
+    baseline-version: 2
+    baseline-description: "Existing Weather App database"
+    locations: classpath:db/migration
 
 ---
-# Prod Profile
+# ==========================================
+# PROD PROFILE
+# ==========================================
+
 server:
   port: 8080
 
@@ -92,43 +108,59 @@ spring:
     activate:
       on-profile: prod
 
-  # Database Settings
   datasource:
-    # DB_URL from .env wins (e.g. the Supabase session pooler URL on IPv4-only networks)
     url: ${DB_URL}
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
     hikari:
       maximum-pool-size: 2
+
   jpa:
     hibernate:
       ddl-auto: validate
 
+  flyway:
+    enabled: true
+    url: ${DB_URL}
+    user: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    schemas: public
+    default-schema: public
+    baseline-on-migrate: false
+    locations: classpath:db/migration
 
 ---
-
-# Test Profile
+# ==========================================
+# TEST PROFILE
+# ==========================================
 
 server:
   port: 8080
 
 spring:
   config:
-    activate.on-profile: test
+    activate:
+      on-profile: test
 
-  # Database Settings
-  sql.init:
-    mode: always
-    continue-on-error: false
   datasource:
     url: jdbc:h2:mem:testdb
     username: sa
-    password: sa123#
-    driverClassName: org.h2.Driver
+    password: "sa123#"
+    driver-class-name: org.h2.Driver
+
+  sql:
+    init:
+      mode: never
+
   jpa:
-    hibernate.ddl-auto: create-drop
-    defer-datasource-initialization: true
+    hibernate:
+      ddl-auto: create-drop
+    defer-datasource-initialization: false
     database-platform: org.hibernate.dialect.H2Dialect
+
+  flyway:
+    enabled: false
+
   h2:
     console:
       enabled: true
