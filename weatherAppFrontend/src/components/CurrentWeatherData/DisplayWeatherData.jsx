@@ -13,6 +13,7 @@ import { TbWorldLatitude, TbWorldLongitude } from "react-icons/tb";
 //Star icon to add the city to the favourite cities
 import { AiFillStar, AiOutlineStar } from "react-icons/ai";
 import { toast } from "react-hot-toast";
+import WhatToDo from "../WhatToDo";
 
 import {
   createFavouriteCityApi,
@@ -78,6 +79,20 @@ const DisplayWeatherData = ({ apiResponse, currentUser }) => {
 
   //generating image url with the icone code
   let iconUrl = "http://openweathermap.org/img/w/" + iconCode + ".png";
+
+  const weatherForAI = {
+    city: apiResponse.city.name,
+    country: apiResponse.city.country.countryCode,
+    temperatureC: parseInt(apiResponse.temp),
+    feelsLikeC: parseInt(apiResponse.feelsLike),
+    minTempC: parseInt(apiResponse.tempMin),
+    maxTempC: parseInt(apiResponse.tempMax),
+    conditions: apiResponse.description,
+    cloudinessPercent: apiResponse.cloudsAll,
+    humidityPercent: apiResponse.humidity,
+    windSpeedMetersPerSecond: apiResponse.windSpeed,
+    visibilityKm: apiResponse.visibility / 1000,
+  };
 
   return (
     <div>
@@ -301,6 +316,7 @@ const DisplayWeatherData = ({ apiResponse, currentUser }) => {
           </div>
         </div>
       </div>
+      <WhatToDo weather={weatherForAI} />
     </div>
   );
 };
