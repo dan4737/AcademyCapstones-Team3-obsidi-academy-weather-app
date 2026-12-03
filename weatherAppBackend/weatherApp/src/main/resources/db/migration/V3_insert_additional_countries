@@ -1,0 +1,12 @@
+-- Ensure country codes are unique
+ALTER TABLE public."Country"
+ADD CONSTRAINT uk_country_country_code
+UNIQUE ("countryCode");
+
+-- Insert additional countries
+INSERT INTO public."Country" ("countryCode")
+VALUES
+    ('FR'),
+    ('CI'),
+    ('DE')
+ON CONFLICT ("countryCode") DO NOTHING;
