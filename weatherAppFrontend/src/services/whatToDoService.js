@@ -1,13 +1,22 @@
 export async function getActivitySuggestions(weather) {
+  const apiKey = import.meta.env.VITE_OPENAI_API_KEY;
+
+  if (!apiKey) {
+    throw new Error(
+      "Missing VITE_OPENAI_API_KEY. Check .env.local and restart the dev server."
+    );
+  }
+
   const response = await fetch("https://api.openai.com/v1/chat/completions", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${import.meta.env.VITE_OPENAI_API_KEY}`,
+      Authorization: `Bearer ${apiKey}`,
     },
     body: JSON.stringify({
-      model: "gpt-4o-mini", // check OpenAI's docs for current model names
+      model: "gpt-4o-mini",
       response_format: { type: "json_object" },
+      max_tokens: 300, 
       messages: [
         {
           role: "system",
@@ -22,7 +31,10 @@ export async function getActivitySuggestions(weather) {
     }),
   });
 
-  if (!response.ok) throw new Error(`OpenAI request failed (${response.status})`);
+  if (!response.ok) {
+    const details = await response.text();
+    throw new Error(`OpenAI request failed (${response.status}): ${details}`);
+  }
 
   const data = await response.json();
   return JSON.parse(data.choices[0].message.content);
