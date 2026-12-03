@@ -5,6 +5,7 @@ export default function WhatToDo({ weather }) {
   const [activities, setActivities] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  
 
   async function handleClick() {
     setLoading(true);
