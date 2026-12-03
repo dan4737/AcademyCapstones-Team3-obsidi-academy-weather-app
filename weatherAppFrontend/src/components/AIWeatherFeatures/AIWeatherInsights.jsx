@@ -6,6 +6,8 @@ const AIWeatherInsights = ({ apiResponse }) => {
     const [isGenerating, setIsGenerating] = useState(false);
     const [insight, setInsight] = useState("");
     const [error, setError] = useState("");
+    // showResult: whether the result card is open (the Hide and Show controls toggle it)
+    const [showResult, setShowResult] = useState(true);
 
     const generateInsights = async () => {
         if (!apiResponse) return;
@@ -14,6 +16,8 @@ const AIWeatherInsights = ({ apiResponse }) => {
             setIsGenerating(true);
             setError("");
             setInsight("");
+            // open the result card again for the new result
+            setShowResult(true);
 
             // Extract existing weather data
             const weather = {
@@ -52,45 +56,61 @@ const AIWeatherInsights = ({ apiResponse }) => {
     if (!apiResponse) return null;
 
     return (
-        <div className="mt-6 rounded-xl bg-white p-5 shadow-md">
-            <h2 className="mb-2 text-xl font-semibold">
-                AI Weather Insights
-            </h2>
-
-            <p className="mb-4 text-sm text-gray-600">
-                Get an AI explanation of the current weather conditions.
-            </p>
-
+        <section className="max-w-[378px] mx-auto mt-4 flex flex-col gap-y-3">
             <button
+                type="button"
                 onClick={generateInsights}
                 disabled={isGenerating}
-                className="rounded-lg bg-blue-600 px-5 py-2 text-white
-                hover:bg-blue-700 disabled:cursor-not-allowed
-                disabled:opacity-50"
+                className="w-full cursor-pointer rounded-lg bg-blue-500 px-4 py-2 font-semibold text-white hover:bg-blue-600 disabled:cursor-not-allowed disabled:opacity-50"
             >
                 {isGenerating
                     ? "Generating insights..."
-                    : "Generate insights"}
+                    : "What's the weather like?"}
             </button>
 
             {error && (
-                <p className="mt-3 text-sm text-red-600">
+                <p
+                    role="alert"
+                    className="rounded-lg bg-white/40 px-4 py-2 text-sm text-red-700"
+                >
                     {error}
                 </p>
             )}
 
-            {insight && (
-                <div className="mt-4 rounded-lg bg-blue-50 p-4">
-                    <h3 className="mb-2 font-semibold text-blue-800">
-                        Weather analysis
-                    </h3>
+            {/* result card */}
+            {insight && showResult && (
+                <div className="rounded-xl bg-white/40 p-5 flex flex-col gap-y-3">
+                    {/* card header: title and Hide control */}
+                    <div className="flex items-center justify-between gap-x-3">
+                        <h3 className="text-lg font-semibold">
+                            Weather insights
+                        </h3>
+                        <button
+                            type="button"
+                            onClick={() => setShowResult(false)}
+                            className="cursor-pointer text-sm underline opacity-70 hover:opacity-100"
+                        >
+                            Hide
+                        </button>
+                    </div>
 
-                    <p className="whitespace-pre-line text-gray-700">
+                    <p className="whitespace-pre-line">
                         {insight}
                     </p>
                 </div>
             )}
-        </div>
+
+            {/* shown in place of the card after Hide is clicked */}
+            {insight && !showResult && (
+                <button
+                    type="button"
+                    onClick={() => setShowResult(true)}
+                    className="self-start cursor-pointer text-sm underline opacity-70 hover:opacity-100"
+                >
+                    Show weather insights
+                </button>
+            )}
+        </section>
     );
 };
 

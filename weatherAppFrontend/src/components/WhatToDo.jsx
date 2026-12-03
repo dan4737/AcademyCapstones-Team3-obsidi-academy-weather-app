@@ -5,10 +5,14 @@ export default function WhatToDo({ weather }) {
   const [activities, setActivities] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  // showResult: whether the result card is open (the Hide and Show controls toggle it)
+  const [showResult, setShowResult] = useState(true);
 
   async function handleClick() {
     setLoading(true);
     setError("");
+    // open the result card again for the new result
+    setShowResult(true);
     try {
       setActivities(await getActivitySuggestions(weather));
     } catch (err) {
@@ -20,40 +24,67 @@ export default function WhatToDo({ weather }) {
   }
 
   return (
-    <section className="max-w-[378px] mx-auto mt-10 flex flex-col gap-y-4">
+    <section className="max-w-[378px] mx-auto mt-10 flex flex-col gap-y-3">
       <button
+        type="button"
         onClick={handleClick}
         disabled={loading || !weather}
-        className="cursor-pointer rounded-lg bg-blue-500 px-4 py-2 font-semibold text-white hover:bg-blue-600 disabled:cursor-not-allowed disabled:opacity-50"
+        className="w-full cursor-pointer rounded-lg bg-blue-500 px-4 py-2 font-semibold text-white hover:bg-blue-600 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {loading ? "Thinking..." : "What should I do today?"}
       </button>
 
       {error && (
-        <p role="alert" className="text-red-500">
+        <p
+          role="alert"
+          className="rounded-lg bg-white/40 px-4 py-2 text-sm text-red-700"
+        >
           {error}
         </p>
       )}
 
-      {activities && (
-        <div className="flex flex-col gap-y-4">
+      {/* result card */}
+      {activities && showResult && (
+        <div className="rounded-xl bg-white/40 p-5 flex flex-col gap-y-3">
+          {/* card header: title and Hide control */}
+          <div className="flex items-center justify-between gap-x-3">
+            <h3 className="text-lg font-semibold">Things to do today</h3>
+            <button
+              type="button"
+              onClick={() => setShowResult(false)}
+              className="cursor-pointer text-sm underline opacity-70 hover:opacity-100"
+            >
+              Hide
+            </button>
+          </div>
           <div>
-            <h3 className="text-lg font-semibold">Outdoor ideas</h3>
-            <ul className="list-disc pl-6">
+            <h4 className="font-semibold">Outdoor ideas</h4>
+            <ul className="list-disc list-inside">
               {(activities.outdoor ?? []).map((a, i) => (
                 <li key={i}>{a}</li>
               ))}
             </ul>
           </div>
           <div>
-            <h3 className="text-lg font-semibold">Indoor ideas</h3>
-            <ul className="list-disc pl-6">
+            <h4 className="font-semibold">Indoor ideas</h4>
+            <ul className="list-disc list-inside">
               {(activities.indoor ?? []).map((a, i) => (
                 <li key={i}>{a}</li>
               ))}
             </ul>
           </div>
         </div>
+      )}
+
+      {/* shown in place of the card after Hide is clicked */}
+      {activities && !showResult && (
+        <button
+          type="button"
+          onClick={() => setShowResult(true)}
+          className="self-start cursor-pointer text-sm underline opacity-70 hover:opacity-100"
+        >
+          Show activity ideas
+        </button>
       )}
     </section>
   );
