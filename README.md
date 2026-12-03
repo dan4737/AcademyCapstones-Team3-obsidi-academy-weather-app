@@ -12,6 +12,7 @@ Users sign up, verify their email, log in, and search for the current weather in
 - Search current weather by city (data from the OpenWeather API)
 - View the 10 most recent saved weather searches
 - Add, list and remove favourite cities (maximum 8 per user)
+- AI "What to Wear" clothing suggestion for the searched city (OpenAI API, front end only)
 
 ## Tech stack
 
@@ -49,6 +50,7 @@ Users sign up, verify their email, log in, and search for the current weather in
         ├── user/            sign up, log in, verify email, reset password
         ├── components/      weather, favourites, header and other UI
         ├── util/ApiUtil.jsx calls to the back end
+        ├── util/OpenAiUtil.jsx calls to the OpenAI API
         └── common/constants.jsx   back-end URL
 ```
 
@@ -155,6 +157,60 @@ Both the back end and the front end must be running at the same time.
 3. Log in.
 4. Search for a city to see its current weather.
 5. Save searches to your history and add cities to your favourites.
+
+## AI feature: What to Wear
+
+The Current Weather page has a **What should I wear?** button under the weather details. Clicking it sends the weather shown on the card to OpenAI's API and displays a clothing suggestion: the conditions to expect, an outfit, accessories to bring, and a tip.
+
+This feature is front end only. The back end is not involved and was not changed.
+
+### Set up the OpenAI API key
+
+1. Create an API key at https://platform.openai.com/api-keys. The OpenAI API needs billing set up on the account.
+2. Create a file named `.env` in `weatherAppFrontend/` (next to `package.json`). It is ignored by Git and must never be committed.
+
+```
+VITE_OPENAI_API_KEY=<your OpenAI API key>
+```
+
+3. Restart the front end (`npm run dev`). Vite reads the `.env` file only when it starts.
+
+| Variable | Required | What it is |
+|---|---|---|
+| `VITE_OPENAI_API_KEY` | Yes, for the What to Wear feature | OpenAI API key. Without it the rest of the app works and the feature shows a message asking for the key. |
+| `VITE_OPENAI_MODEL` | No | OpenAI model to use. Defaults to `gpt-4.1-mini`. |
+
+Because the feature is front end only, the key is sent from the browser and can be seen in the browser's network tab. Use a key with a low spending limit and do not deploy the app publicly with it.
+
+### How to use it
+
+1. Log in and open **Current Weather**.
+2. Search for a city.
+3. Click **What should I wear?** under the weather details.
+4. Read the suggestion. Click **Get another suggestion** for a new one, or search another city to start again.
+
+### How it works
+
+| File | What it does |
+|---|---|
+| `weatherAppFrontend/src/util/OpenAiUtil.jsx` | Builds the prompt from the weather data, calls OpenAI's Chat Completions API with axios, and returns the suggestion or an error message |
+| `weatherAppFrontend/src/components/WhatToWear/WhatToWear.jsx` | The button, loading state, error message and suggestion card |
+| `weatherAppFrontend/src/components/CurrentWeatherData/WeatherData.jsx` | Shows the `WhatToWear` component under the weather details |
+
+Only the weather values are sent to OpenAI: city, country code, description, temperatures, humidity, wind speed, cloudiness and visibility. No user details are sent.
+
+### Resources used
+
+- OpenAI API reference, Chat Completions: https://platform.openai.com/docs/api-reference/chat
+- OpenAI guide to JSON responses: https://platform.openai.com/docs/guides/structured-outputs
+- OpenAI models list: https://platform.openai.com/docs/models
+- OpenAI API keys: https://platform.openai.com/api-keys
+- Vite environment variables: https://vite.dev/guide/env-and-mode
+- Axios documentation: https://axios-http.com/docs/intro
+- React `useState`: https://react.dev/reference/react/useState
+- React Icons: https://react-icons.github.io/react-icons/
+- Tailwind CSS documentation: https://tailwindcss.com/docs
+- Claude Code (AI coding assistant) was used to help plan and write the feature: https://claude.com/claude-code
 
 ## API reference
 
