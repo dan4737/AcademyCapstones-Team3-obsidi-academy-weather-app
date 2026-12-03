@@ -15,6 +15,7 @@ import { getWeatherDataApi } from "../../util/ApiUtil";
 import TokenExpirationPage from "../TokenExpirationPage/TokenExpirationPage";
 
 import { toast } from "react-hot-toast";
+import AIWeatherInsights from "../AIWeatherFeatures/AIWeatherInsights.jsx";
 
 const WeatherData = ({ currentUser }) => {
   // - data: used to store weather data fetched from the API
@@ -154,6 +155,9 @@ const WeatherData = ({ currentUser }) => {
         ) : (
           <div>
             <DisplayWeatherData apiResponse={data} currentUser={currentUser} />
+
+            <AIWeatherInsights apiResponse={data} />
+
           </div>
         )}
       </div>
