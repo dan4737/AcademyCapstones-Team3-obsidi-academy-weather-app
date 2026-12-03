@@ -14,6 +14,9 @@ import { getWeatherDataApi } from "../../util/ApiUtil";
 
 import TokenExpirationPage from "../TokenExpirationPage/TokenExpirationPage";
 
+// Import the WhatToWear component, the AI feature that suggests clothing for the displayed weather
+import WhatToWear from "../WhatToWear/WhatToWear";
+
 import { toast } from "react-hot-toast";
 import AIWeatherInsights from "../AIWeatherFeatures/AIWeatherInsights.jsx";
 
@@ -158,6 +161,8 @@ const WeatherData = ({ currentUser }) => {
 
             <AIWeatherInsights apiResponse={data} />
 
+            {/* AI clothing suggestion; the key resets it when a different city is displayed */}
+            <WhatToWear key={data.city.cityId} weatherData={data} />
           </div>
         )}
       </div>
